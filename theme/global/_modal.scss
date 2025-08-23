@@ -1,0 +1,41 @@
+@use '../sass/index.scss' as *;
+
+.p-dialog {
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  width: min(100% - 30px, toRem(328px));
+  background: hsl(var(--bg_clr_white));
+  .p-dialog-header {
+    padding-inline: scaleValue(16px, 30px, rem);
+    padding-block: toRem(30px) toRem(28px);
+    background: hsl(var(--bg_clr_white));
+    color: hsl(var(--text_clr_black));
+    .modal_header {
+      flex: 1;
+      text-align: start;
+      color: hsl(var(--text_clr_black));
+    }
+  }
+  .p-dialog-content {
+    color: hsl(var(--text_clr_black));
+    padding-inline: scaleValue(16px, 30px, rem);
+  }
+  .p-confirmdialog-icon {
+    color: hsl(var(--text_clr_black));
+  }
+  .p-dialog-footer {
+    padding-inline: toRem(30px);
+  }
+
+  &.modal_md {
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    width: min(100% - 30px, toRem(767px));
+  }
+
+  &.modal_600 {
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    width: min(100% - 30px, toRem(600px));
+  }
+}

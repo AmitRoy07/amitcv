@@ -1,0 +1,67 @@
+@use 'theme/sass' as *;
+.footer_sec {
+    width: 100%;
+    font-family: 'Consolas';
+    & *{
+        font-family: 'Consolas';
+    }
+    .custom_container {
+        .inner_footer {
+            width: 100%;
+            .social_icon {
+                width: 100%;
+                @include displayFlex(row, center, space-between);
+                margin-block-start: scaleValue(30px, 70px, rem);
+                flex-wrap: wrap;
+                gap: scaleValue(20px, 50px, rem);
+                .title {
+                    color: hsl(var(--clr_text_primary));
+                }
+                .icon_list {
+                    @include displayFlex(rox, center, flex-start);
+                    gap: scaleValue(20px, 50px, rem);
+                    min-width: toRem(470px);
+                    flex-wrap: wrap;
+                    .icon {
+                        @include displayFlex(row, center, center);
+                        gap: toRem(10px);
+                        cursor: pointer;
+                        color: hsl(var(--clr_text_primary));
+                        svg{
+                            font-size: toRem(24px);
+                        }
+                        &:hover{
+                            color: hsl(var(--clr_text_primary_yellow));
+                        }
+                    }
+                    @include breakpoint(max, md){
+                        min-width: 100%;
+                    }
+                }
+            }
+
+            .footer_content{
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: scaleValue(20px, 50px, rem);
+                .footer_content_left{
+                    width: 100%;
+                    text-align: left;
+                }
+                .footer_content_right{
+                    width: fit-content;
+                    margin-inline-start: auto;
+                    max-width: toRem(470px);
+                    @include breakpoint(max, md){
+                        margin-inline-start: 0;
+                    }
+                }
+
+                @include breakpoint(max, md){
+                    grid-template-columns: 1fr;
+                }
+            }
+        }
+    }
+}
