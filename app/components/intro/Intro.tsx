@@ -6,7 +6,7 @@ import { UTILITY_CONSTANT } from '@/utilities/utilityConstant';
 
 const Intro = () => {
     return (
-        <div className={`${styles.intro_sec} ${global.padding_inline}`}>
+        <div className={`${styles.intro_sec}`}>
             <div className={`${styles.custom_container} ${global.custom_container}`}>
                 <div className={styles.inner_intro_sec}>
                     <div className={styles.profile_img}>

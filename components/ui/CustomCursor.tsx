@@ -28,9 +28,8 @@ export default function CustomCursor() {
         el.style.opacity = "1";
       }
 
-      // position: set raw coords; centering is handled via translate(-50%, -50%)
-      el.style.left = e.clientX + "px";
-      el.style.top = e.clientY + "px";
+      // Use transform for positioning to ensure smooth centering
+      el.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%) scale(var(--s, 0.3))`;
 
       // scale up on interactive
       const match = (e.target as Element | null)?.closest?.(INTERACTIVE_SEL);
@@ -66,8 +65,8 @@ export default function CustomCursor() {
         will-change-transform
       "
       style={{
-        // center + scale; movement is via left/top so only scale animates
-        transform: "translate(-50%, -50%) scale(var(--s, 0.3))",
+        // Initial transform - will be updated by JavaScript
+        transform: "translate(0px, 0px) translate(-50%, -50%) scale(var(--s, 0.3))",
         left: 0,
         top: 0,
       }}

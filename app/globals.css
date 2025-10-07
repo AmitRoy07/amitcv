@@ -5,7 +5,7 @@
 *::before {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
-  cursor: none;
+  cursor: auto !important;
 }
 
 /* Body */
@@ -16,6 +16,7 @@ body {
 :is(html, body, #__next) {
   width: 100%;
   scroll-behavior: smooth;
+  background: hsl(var(--clr_bg_footer));
 }
 
 :is(button, input, select, option) {
@@ -48,19 +49,19 @@ select {
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #c9c9c979;
+  background: #F1E9DB;
   border-radius: 8px;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #64646485;
+  background: #FFF06C;
 }
 
-.sidebar_scroll {
+html{
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(167, 167, 167, 0.664) transparent;
+  scrollbar-color: #FFF06C transparent;
 }
 
 a {
@@ -184,6 +185,9 @@ li {
   --color-clr_bg_color_grey: hsl(var(--clr_bg_color_grey) );
 
   --color-clr_text_primary_yellow: hsl(var(--clr_text_primary_yellow) );
+
+  --color-clr_bg_primary_yellow: hsl(var(--clr_bg_primary_yellow) );
+  --color-clr_bg_card: hsl(var(--clr_bg_card) );
 }
 
 :root {
@@ -245,9 +249,11 @@ li {
   --clr_text_error: 355 85% 50%; /* #ff6752 */
 
   /* // Background */
-  --clr_bg_primary: 0 0% 100%; /* #ffffff */
+  --clr_bg_primary: 228 6% 15%; /* #25262A */
   --clr_bg_secondary: 204 12% 8%; /* #000000 */
   --clr_bg_secondary2: 204 12% 8%; /* #1c1c1c */
+
+  --clr_bg_card: 228 5% 19%; /* #2D2E32 */
 
   --clr_bg_footer: 230 8% 14%; /* #212227 */
 

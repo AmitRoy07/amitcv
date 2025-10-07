@@ -1,0 +1,69 @@
+@use '@/theme/sass' as *;
+
+.faq_sec{
+    width: 100%;
+    background: hsl(var(--clr_bg_primary));
+    padding-block-end: toRem(20px);
+    .inner_faq_sec{     
+        z-index: 2;
+        grid-column-gap: 0rem;
+        grid-row-gap: 0rem;
+        flex-flow: column;
+        justify-content: flex-end;
+        width: 100%;
+        display: flex;
+        position: sticky;
+        bottom: 2rem;
+        .faq_content{
+            .title{
+                text-align: center;
+            }
+        }
+    }
+}
+
+.testimonials_list {
+    width: 100%;
+}
+
+.testimonial_item {
+    width: 100%;
+}
+
+.testimonial_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    
+    .testimonial_info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        
+        .testimonial_name {
+            color: hsl(var(--clr_text_primary));
+        }
+        
+        .testimonial_role {
+            font-size: 0.875rem;
+            
+            .company_link {
+                text-decoration: divider;
+                cursor: pointer;
+                transition: color 0.2s ease;
+            }
+        }
+    }
+    
+    .testimonial_number {
+        color: hsl(var(--clr_text_primary));
+    }
+}
+
+.main_quote {
+    line-height: 1.5;
+    color: hsl(var(--clr_text_primary));
+    margin-bottom: 1.5rem;
+    width: min(100%, 900px);
+}

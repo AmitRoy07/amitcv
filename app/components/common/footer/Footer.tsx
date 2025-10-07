@@ -61,7 +61,7 @@ const Footer = () => {
                   About
                 </Link>
                 <Link
-                  href="/"
+                  href="#skills"
                   className="text-sm hover:!text-clr_text_primary_yellow"
                 >
                   Skills
