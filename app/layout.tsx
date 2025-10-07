@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "./components/common/header/Header";
 import Footer from "./components/common/footer/Footer";
 import CustomCursor from "@/components/ui/CustomCursor";
+import { cn } from "@/lib/utils";
 
 const ubuntu = Ubuntu({
   subsets: ["latin"],
@@ -32,11 +33,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={` ${ubuntu.variable} antialiased`}
-      >
-        <CustomCursor /> {/* cursor-interact  Add the class .cursor-interact to it: */}
+    <html lang='en'>
+      <body className={cn(ubuntu.variable, "antialiased")}>
+        <CustomCursor />{" "}
+        {/* cursor-interact  Add the class .cursor-interact to it: */}
         <Header />
         {children}
         <Footer />

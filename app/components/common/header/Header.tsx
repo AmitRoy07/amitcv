@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import global from "@/theme/global/global.module.scss";
 import styles from "./Header.module.scss";
 import { UTILITY_CONSTANT } from "@/utilities/utilityConstant";
-import { HUM_BURGER } from "@/utilities/svgConstant";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -52,20 +51,19 @@ export default function Header() {
   );
 
   return (
-    <header className="w-full absolute top-0 left-0 z-[99]">
+    <header className='w-full absolute top-0 left-0 z-[99]'>
       <div className={cn(global.custom_container)}>
-        <div className="flex items-center justify-between w-full gap-4">
+        <div className='flex items-center justify-between w-full gap-4'>
           {/* Logo */}
           <Link
-            href="/"
+            href='/'
             className={cn(
               styles.logo,
               "flex items-center relative py-3 z-[100]"
-            )}
-          >
+            )}>
             <Image
               src={UTILITY_CONSTANT.IMAGE.COMMON.WHITE_LOGO}
-              alt="logo"
+              alt='logo'
               width={196}
               height={64}
             />
@@ -73,51 +71,50 @@ export default function Header() {
 
           {/* Hamburger (ONLY control) */}
           <button
-            type="button"
+            type='button'
             onClick={() => setOpen((v) => !v)}
-            aria-haspopup="dialog"
+            aria-haspopup='dialog'
             aria-expanded={open}
-            aria-controls="site-menu"
-            className="group relative z-[100] inline-flex items-center justify-center h-12 w-12 rounded-full border border-white/30 bg-white/70 backdrop-blur hover:bg-white transition cursor-pointer text-white hover:text-clr_text_primary_yellow dark:text-white"
-          >
+            aria-controls='site-menu'
+            className='group relative z-[100] inline-flex items-center justify-center h-12 w-12 rounded-full border border-white/30 bg-white/70 backdrop-blur hover:bg-white transition cursor-pointer text-white hover:text-clr_text_primary_yellow dark:text-white'>
             {/* 3 bars (Tailwind-only) */}
-            <span aria-hidden className="relative block h-5 w-6">
+            <span aria-hidden className='relative block h-5 w-6'>
               {/* Top bar */}
               <span
-                className="
+                className='
         absolute left-1/2 top-1/2 block h-[2px] w-6 -translate-x-1/2 -mt-2 rounded bg-current
         transition-all duration-300 ease-out
         group-aria-expanded:mt-0 group-aria-expanded:rotate-45
-      "
+      '
               />
               {/* Middle bar */}
               <span
-                className="
+                className='
         absolute left-1/2 top-1/2 block h-[2px] w-6 -translate-x-1/2 rounded bg-current
         transition-all duration-300 ease-out
         group-aria-expanded:opacity-0 group-aria-expanded:scale-x-0
-      "
+      '
               />
               {/* Bottom bar */}
               <span
-                className="
+                className='
         absolute left-1/2 top-1/2 block h-[2px] w-6 -translate-x-1/2 mt-2 rounded bg-current
         transition-all duration-300 ease-out
         group-aria-expanded:mt-0 group-aria-expanded:-rotate-45
-      "
+      '
               />
             </span>
 
-            <span className="sr-only">Toggle menu</span>
+            <span className='sr-only'>Toggle menu</span>
           </button>
         </div>
       </div>
 
       {/* ===== Full-screen overlay menu ===== */}
       <div
-        id="site-menu"
-        role="dialog"
-        aria-modal="true"
+        id='site-menu'
+        role='dialog'
+        aria-modal='true'
         className={cn(
           "fixed inset-0 z-[98] pointer-events-none",
           open && "pointer-events-auto"
@@ -142,13 +139,12 @@ export default function Header() {
             open && "[clip-path:circle(150%_at_100%_0)]"
           )}
           /* keep clicks inside without closing */
-          onClick={(e) => e.stopPropagation()}
-        >
+          onClick={(e) => e.stopPropagation()}>
           {/* Removed Close (X) button */}
 
           {/* Menu content */}
           <div className={menuContentClasses}>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
               {NAV.map((item, i) => (
                 <a
                   key={item.label}
@@ -162,15 +158,14 @@ export default function Header() {
                     !open
                       ? "opacity-0 translate-y-4"
                       : "opacity-100 translate-y-0"
-                  )}
-                >
-                  <h3 className="text-2xl font-black uppercase tracking-wide consolas">
+                  )}>
+                  <h3 className='text-2xl font-black uppercase tracking-wide consolas'>
                     {item.label}
                   </h3>
 
-                  <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase consolas tracking-widest">
+                  <span className='mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase consolas tracking-widest'>
                     Explore
-                    <span className="transition-transform group-hover:translate-x-1">
+                    <span className='transition-transform group-hover:translate-x-1'>
                       →
                     </span>
                   </span>
@@ -185,14 +180,13 @@ export default function Header() {
                 itemBase,
                 !open ? "opacity-0 translate-y-2" : "opacity-100 translate-y-0"
               )}
-              style={{ transitionDelay: `${100 + NAV.length * 60}ms` }}
-            >
-              <div className="flex items-center gap-3">
-                <a href="#" className="underline hover:no-underline">
+              style={{ transitionDelay: `${100 + NAV.length * 60}ms` }}>
+              <div className='flex items-center gap-3'>
+                <a href='#' className='underline hover:no-underline'>
                   Privacy
                 </a>
-                <span className="opacity-30">•</span>
-                <a href="#" className="underline hover:no-underline">
+                <span className='opacity-30'>•</span>
+                <a href='#' className='underline hover:no-underline'>
                   Terms
                 </a>
               </div>
