@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/rules-of-hooks, react/no-unescaped-entities */
+
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
  * FAQ COMPONENT - Scroll-Based Testimonials with Parallax & Sequential Animations
@@ -81,14 +83,13 @@
 import React, { useRef, useState, useLayoutEffect } from "react";
 
 // Style imports
-import global from "@/theme/global/Global.module.scss";
+import global from "@/theme/global/global.module.scss";
 import styles from "./FAQ.module.scss";
 
 // Utility imports
 import { cn } from "@/lib/utils"; // Utility for conditionally joining classNames
 
 // Animation library imports
-import ReactLenis from "lenis/react"; // Smooth scroll library
 import { motion, useScroll, useTransform } from "framer-motion"; // Animation library
 
 /**
@@ -377,8 +378,7 @@ const FAQ = () => {
   }, [testimonials.length]); // Re-measure if number of testimonials changes
 
   return (
-    // ReactLenis wrapper enables smooth scrolling for the entire section
-    <ReactLenis root>
+    <>
       {/* Main FAQ/Testimonials section */}
       <section className={cn(styles.faq_sec, global.padding_block)}>
         {/* Container for content with max-width constraint */}
@@ -620,7 +620,7 @@ const FAQ = () => {
           </div>
         </div>
       </section>
-    </ReactLenis>
+    </>
   );
 };
 

@@ -15,13 +15,14 @@
       background-position: 50% 50%;
       background-size: var(--tw-burger-w) var(--tw-burger-h);
   
-      /* Tailwind utilities */
-      @apply relative text-black transition-all duration-300 ease-out;
+      position: relative;
+      color: #02040a;
+      transition: all 300ms ease-out;
     }
   
     /* Hide the inline SVG icon so only CSS bars are visible */
     button[aria-controls="site-menu"] svg {
-      @apply opacity-0;
+      opacity: 0;
     }
   
     /* Top & bottom lines */
@@ -33,7 +34,10 @@
       width: var(--tw-burger-w);
       height: var(--tw-burger-h);
       transform: translate(-50%, calc(-50% - var(--tw-burger-gap)));
-      @apply absolute rounded bg-current transition-transform duration-300 ease-out;
+      position: absolute;
+      border-radius: 9999px;
+      background-color: currentColor;
+      transition: transform 300ms ease-out;
     }
   
     /* Bottom line starts below center */
@@ -57,10 +61,11 @@
   
     /* Optional: nicer focus state + dark mode color */
     button[aria-controls="site-menu"]:focus-visible {
-      @apply ring-2 ring-cyan-300 outline-none;
+      outline: 2px solid #67e8f9;
+      outline-offset: 2px;
     }
     .dark button[aria-controls="site-menu"] {
-      @apply text-white;
+      color: #ffffff;
     }
   
     /* Reduced motion */

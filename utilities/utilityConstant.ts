@@ -1,5 +1,3 @@
-import banner_bg from "/assets/images/blur_bg.png";
-
 export const UTILITY_CONSTANT = {
   IMAGE: {
     COMMON: {

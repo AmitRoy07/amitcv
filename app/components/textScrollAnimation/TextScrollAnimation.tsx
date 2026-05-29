@@ -1,8 +1,7 @@
 "use client";
 
-import global from "@/theme/global/Global.module.scss";
-import { motion, useScroll, useTransform } from "framer-motion";
-import ReactLenis from "lenis/react";
+import global from "@/theme/global/global.module.scss";
+import { motion, type MotionValue, useScroll, useTransform } from "framer-motion";
 import React, { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { UTILITY_CONSTANT } from "@/utilities/utilityConstant";
@@ -11,7 +10,7 @@ type CharacterProps = {
   char: string;
   index: number;
   centerIndex: number;
-  scrollYProgress: any;
+  scrollYProgress: MotionValue<number>;
 };
 
 /**
@@ -173,7 +172,7 @@ const Skiper31 = () => {
   const iconCenterIndex = Math.floor(macIcon.length / 2);
 
   return (
-    <ReactLenis root>
+    <>
       <section className="w-full bg-clr_bg_primary overflow-hidden" id="skills">
         <div className={cn( global.custom_container)}>
           {/* Main scroll animation container - h-[100vh] creates scroll space */}
@@ -218,7 +217,7 @@ const Skiper31 = () => {
           </div>
         </div>
       </section>
-    </ReactLenis>
+    </>
   );
 };
 

@@ -1,8 +1,6 @@
-import global from 'theme/global/Global.module.scss';
 import styles from './LayOut.module.scss';
-import Header from 'components/common/header/Header';
-import Footer from 'components/common/footer/Footer';
-import About from 'components/about/About';
+import Header from '../common/header/Header';
+import Footer from '../common/footer/Footer';
 import { ReactNode } from 'react';
 
 interface LayoutInterface {

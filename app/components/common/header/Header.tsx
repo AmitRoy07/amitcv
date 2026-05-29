@@ -3,33 +3,69 @@
 import React, { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import global from "@/theme/global/global.module.scss";
-import styles from "./Header.module.scss";
 import { UTILITY_CONSTANT } from "@/utilities/utilityConstant";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-const NAV = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+const CINEMATIC_NAV = [
+  { label: "Home", href: "#home" },
+  { label: "Work", href: "#work" },
+  { label: "Experience", href: "#experience" },
+  { label: "Capabilities", href: "#capabilities" },
+  { label: "Tech", href: "#technologies" },
+  { label: "Contact", href: "#contact" },
+];
+
+const PREMIUM_NAV = [
+  { label: "Home", href: "#premium-home" },
+  { label: "Work", href: "#premium-work" },
+  { label: "About", href: "#premium-about" },
+  { label: "Skills", href: "#premium-skills" },
+  { label: "Contact", href: "#premium-contact" },
+];
+
+const CLASSIC_NAV = [
+  { label: "Home", href: "#classic-home" },
+  { label: "FAQ", href: "#classic-faq" },
+  { label: "Skills", href: "#skills" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
+  const pathname = usePathname();
+  const isPremiumRoute = pathname?.startsWith("/premium");
+  const isClassicRoute = pathname?.startsWith("/classic");
+  const navItems = isPremiumRoute
+    ? PREMIUM_NAV
+    : isClassicRoute
+      ? CLASSIC_NAV
+      : CINEMATIC_NAV;
+  const homeHref = isPremiumRoute
+    ? "#premium-home"
+    : isClassicRoute
+      ? "#classic-home"
+      : "#home";
 
   // Hydration marker
   useEffect(() => {
     setIsHydrated(true);
   }, []);
 
-  // Lock body scroll when open
   useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  // Lock body scroll only while the menu is open.
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
     const prev = document.body.style.overflow;
-    document.body.style.overflow = open ? "hidden" : prev || "";
+    document.body.style.overflow = "hidden";
+
     return () => {
       document.body.style.overflow = prev;
     };
@@ -37,11 +73,6 @@ export default function Header() {
 
   const itemBase =
     "transform transition duration-500 ease-out will-change-transform";
-
-  const ctaButtonClasses = cn(
-    "btn btn-2 hover-slide-left min-h-12",
-    isHydrated ? "min-w-[120px] md:min-w-[170px]" : "min-w-[170px]"
-  );
 
   const menuContentClasses = cn(
     "mx-auto max-w-6xl px-6",
@@ -56,9 +87,8 @@ export default function Header() {
         <div className='flex items-center justify-between w-full gap-4'>
           {/* Logo */}
           <Link
-            href='/'
+            href={homeHref}
             className={cn(
-              styles.logo,
               "flex items-center relative py-3 z-[100]"
             )}>
             <Image
@@ -76,7 +106,7 @@ export default function Header() {
             aria-haspopup='dialog'
             aria-expanded={open}
             aria-controls='site-menu'
-            className='group relative z-[100] inline-flex items-center justify-center h-12 w-12 rounded-full border border-white/30 bg-white/70 backdrop-blur hover:bg-white transition cursor-pointer text-white hover:text-clr_text_primary_yellow dark:text-white'>
+            className='group relative z-[100] inline-flex items-center justify-center h-12 w-12 rounded-full border border-clr_text_neutral_light/20 bg-clr_bg_secondary/35 backdrop-blur-xl hover:bg-clr_text_primary_yellow transition cursor-pointer text-clr_text_primary hover:text-clr_text_secondary dark:text-white'>
             {/* 3 bars (Tailwind-only) */}
             <span aria-hidden className='relative block h-5 w-6'>
               {/* Top bar */}
@@ -124,7 +154,7 @@ export default function Header() {
         {/* Dim backdrop (visual only now) */}
         <div
           className={cn(
-            "absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0 transition-opacity duration-300",
+            "absolute inset-0 bg-clr_bg_secondary/70 backdrop-blur-sm opacity-0 transition-opacity duration-300",
             open && "opacity-100"
           )}
           /* no click handler here */
@@ -145,25 +175,25 @@ export default function Header() {
           {/* Menu content */}
           <div className={menuContentClasses}>
             <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
-              {NAV.map((item, i) => (
+              {navItems.map((item, i) => (
                 <a
                   key={item.label}
                   href={item.href}
-                  /* removed onClick={() => setOpen(false)} */
+                  onClick={() => setOpen(false)}
                   style={{ transitionDelay: `${100 + i * 60}ms` }}
                   className={cn(
-                    "group rounded-2xl p-8 border border-black/10 bg-black/30 backdrop-blur-sm",
+                    "group cinematic-panel rounded-2xl p-8 text-clr_text_primary",
                     "hover:shadow-lg hover:-translate-y-0.5",
                     itemBase,
                     !open
                       ? "opacity-0 translate-y-4"
                       : "opacity-100 translate-y-0"
                   )}>
-                  <h3 className='text-2xl font-black uppercase tracking-wide consolas'>
+                  <h3 className='text-2xl font-black uppercase tracking-wide consolas text-white'>
                     {item.label}
                   </h3>
 
-                  <span className='mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase consolas tracking-widest'>
+                  <span className='mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase consolas tracking-widest text-clr_text_primary_yellow'>
                     Explore
                     <span className='transition-transform group-hover:translate-x-1'>
                       →
@@ -180,7 +210,7 @@ export default function Header() {
                 itemBase,
                 !open ? "opacity-0 translate-y-2" : "opacity-100 translate-y-0"
               )}
-              style={{ transitionDelay: `${100 + NAV.length * 60}ms` }}>
+              style={{ transitionDelay: `${100 + navItems.length * 60}ms` }}>
               <div className='flex items-center gap-3'>
                 <a href='#' className='underline hover:no-underline'>
                   Privacy

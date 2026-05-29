@@ -1,7 +1,6 @@
-import { BsLinkedin, BsTwitter } from 'react-icons/bs';
+import { BsLinkedin } from 'react-icons/bs';
 import { FaFacebookSquare } from 'react-icons/fa';
 import { IoMdMail } from 'react-icons/io';
-import { AiFillInstagram } from 'react-icons/ai';
 
 export const SocialIconList = [
     {

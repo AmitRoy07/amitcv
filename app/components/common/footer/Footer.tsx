@@ -1,5 +1,5 @@
 import React from "react";
-import global from "@/theme/global/Global.module.scss";
+import global from "@/theme/global/global.module.scss";
 import styles from "./Footer.module.scss";
 import Link from "next/link";
 import { SocialIconList } from "@/utilities/social.constant";

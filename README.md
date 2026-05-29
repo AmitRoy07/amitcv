@@ -1,6 +1,6 @@
 # Amit CV Portfolio
 
-Personal portfolio site for Amit Roy, built with Next.js 15, React 19, TypeScript, Tailwind CSS, SCSS modules, Lenis, and Framer Motion.
+Personal portfolio site for Amit Roy, built as a cinematic scroll story with Next.js 15, React 19, TypeScript, Tailwind CSS, SCSS modules, Lenis, and Motion.
 
 ## Documentation
 
@@ -40,16 +40,19 @@ npm run export:production
 ```
 
 The project uses `.env.development` and `.env.production` through `env-cmd`.
+Build scripts also run `next-sitemap` with environment-specific config files.
 
 ## Project Shape
 
 - `app/layout.tsx`: root layout, metadata, header, footer, and custom cursor.
-- `app/page.tsx`: homepage section composition.
-- `app/components/`: portfolio sections and site chrome.
+- `app/page.tsx`: thin entry for the creative studio homepage.
+- `app/premium/page.tsx`: alternate premium editorial portfolio route.
+- `app/classic/page.tsx`: older component version using the original intro, FAQ, and skills animation.
+- `app/components/`: cinematic chapters, portfolio sections, and site chrome.
 - `components/ui/`: reusable UI primitives.
 - `theme/`: SCSS helpers and shared global classes.
-- `utilities/`: constants and static data.
-- `public/`: static assets, fonts, favicon, and manifest files.
+- `utilities/`: constants, portfolio story data, project lists, and static data.
+- `public/`: static assets, cinematic asset slots, audio slots, fonts, favicon, and manifest files.
 
 ## Quality Checklist
 

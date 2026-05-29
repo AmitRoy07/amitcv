@@ -22,6 +22,7 @@ These rules apply to this portfolio project and to any future React Native Expo 
 - Use semantic HTML for sections, headings, links, buttons, and navigation.
 - Keep accessibility attributes on interactive UI, especially menu dialogs and toggles.
 - Do not add new dependencies unless they remove real complexity or match the established stack.
+- Keep script dependencies installed and documented. `next-sitemap` is included because the existing build/export scripts call it.
 - Run `npm run lint` before handing off meaningful code changes.
 
 ## SOLID Rules for React/TypeScript

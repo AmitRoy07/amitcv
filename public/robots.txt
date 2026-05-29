@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://dev.domain.com
+
+# Sitemaps
+Sitemap: https://dev.domain.com/sitemap.xml
