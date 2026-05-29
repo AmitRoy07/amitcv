@@ -565,7 +565,6 @@ const FAQ = () => {
                         {testimonial.id}
                       </span>
                     </div>
-
                     {/**
                      * ANIMATED QUOTE CONTAINER (motion.div)
                      * 
