@@ -251,39 +251,75 @@ const FAQ = () => {
   const testimonials: Testimonial[] = [
     {
       id: "01",
-      name: "Michael Ortega",
+      name: "Tell me about yourself",
       quote:
-        "BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.",
+        "I'm Amit Roy, a UI/UX Designer and Frontend Developer with 5.5 years of experience creating responsive, polished, and production-ready web interfaces. I enjoy working where design, frontend architecture, motion, and user experience meet.",
     },
     {
       id: "02",
-      name: "Jeannie Christensen",
+      name: "What is Amit's current role?",
       quote:
-        "BRIGHTSCOUT has been very flexible, responsive, and collaborative.",
+        "Amit Roy is a UI/UX Designer and Frontend Developer Lead at SentientGeeks, Kolkata, with 5.5 years of experience building modern web interfaces.",
     },
     {
       id: "03",
-      name: "Osman Javed",
+      name: "What kind of projects does he work on?",
       quote:
-        "BRIGHTSCOUT has been very flexible, responsive, and collaborative.",
+        "He works on SaaS interfaces, enterprise platforms, CMS websites, dashboards, responsive product pages, and interactive brand experiences.",
     },
     {
       id: "04",
-      name: "Michael Ortega",
+      name: "Which frontend technologies does he use?",
       quote:
-        "BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.",
+        "His frontend stack includes React, Next.js, Angular, Svelte, JavaScript, TypeScript, Tailwind CSS, SCSS, Bootstrap, PrimeNG, and Material UI.",
     },
     {
       id: "05",
-      name: "Michael Ortega",
+      name: "Does he handle UI/UX design too?",
       quote:
-        "BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.",
+        "Yes. Amit works across Figma, Adobe XD, Photoshop, and Illustrator, translating design systems, layouts, and product flows into production-ready frontend experiences.",
     },
     {
       id: "06",
-      name: "Michael Ortega",
+      name: "What motion and interaction tools does he know?",
       quote:
-        "BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.BRIGHTSCOUT has been very flexible, responsive, and collaborative.",
+        "He builds polished interaction and scroll experiences with Framer Motion, GSAP, Lenis, and Three.js, using motion to make interfaces feel clear and refined.",
+    },
+    {
+      id: "07",
+      name: "What recognition has he received?",
+      quote:
+        "Amit received the Precious Gem Award in 2024, The Super Geeks Award in 2023, and Student Of the Batch recognition in 2019.",
+    },
+    {
+      id: "08",
+      name: "Why should we hire you?",
+      quote:
+        "I bring both design sense and frontend execution. I can understand product requirements, improve the UI/UX direction, build reusable components, and deliver responsive interfaces that are ready for real users.",
+    },
+    {
+      id: "09",
+      name: "What are your strengths?",
+      quote:
+        "My strengths are UI detail, responsive frontend development, design-to-code implementation, animation, problem solving, client communication, and leading small UI teams with a practical delivery mindset.",
+    },
+    {
+      id: "10",
+      name: "How do you handle deadlines?",
+      quote:
+        "I break work into clear priorities, finish the core user flow first, communicate blockers early, and keep polish focused on the parts that matter most to the product and the user.",
+    },
+    {
+      id: "11",
+      name: "How do you work with designers and developers?",
+      quote:
+        "I try to keep both sides connected. I understand design intent, translate it into maintainable frontend code, and collaborate with developers so the final build stays consistent, responsive, and scalable.",
+    },
+    {
+      id: "12",
+      name: "Where do you see yourself growing?",
+      quote:
+        "I want to keep growing as a frontend and UI/UX lead, building stronger design systems, better product experiences, and more polished web interfaces with modern frontend technology.",
     },
   ];
 

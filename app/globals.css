@@ -510,6 +510,15 @@ li {
 
 .studio-page {
   --studio-accent: hsl(var(--clr_text_primary_yellow));
+  --accent: hsl(var(--clr_text_primary_yellow));
+  --accent-2: hsl(var(--clr_text_info));
+  --surface: hsl(var(--clr_bg_card));
+  --text: hsl(var(--clr_text_primary));
+  --muted: hsl(var(--clr_text_neutral_light) / 0.68);
+  --line: hsl(var(--clr_text_neutral_light) / 0.12);
+  --motion-fast: 180ms;
+  --motion-medium: 420ms;
+  --motion-slow: 900ms;
   min-height: 100vh;
   background: hsl(var(--clr_bg_secondary));
   color: hsl(var(--clr_text_primary));
@@ -581,4 +590,154 @@ li {
 .studio-button:hover {
   transform: translateY(-2px);
   background: hsl(var(--clr_text_primary));
+}
+
+.motion-shape {
+  --shape-size: 2.5rem;
+  --shape-base: hsl(var(--clr_text_neutral_light) / 0.34);
+  --shape-accent: var(--accent);
+  pointer-events: none;
+  position: absolute;
+  height: var(--shape-size);
+  width: var(--shape-size);
+  color: var(--shape-base);
+}
+
+.motion-shape-sm {
+  --shape-size: 1.25rem;
+}
+
+.motion-shape-lg {
+  --shape-size: 4.5rem;
+}
+
+.motion-float {
+  animation: floatY var(--motion-slow) ease-in-out infinite alternate;
+}
+
+.motion-rotate {
+  animation: slowRotate 16s linear infinite;
+}
+
+.motion-pulse {
+  animation: pulseAccent 2.8s ease-in-out infinite;
+}
+
+.motion-drift {
+  animation: softDrift 7s ease-in-out infinite alternate;
+}
+
+.motion-orbit {
+  animation: orbitSmall 8s linear infinite;
+}
+
+.motion-shimmer {
+  animation: shimmerLine 4s ease-in-out infinite;
+}
+
+.two-tone-icon {
+  --accent: hsl(var(--clr_text_primary_yellow));
+  color: hsl(var(--clr_text_primary));
+  transition: color var(--motion-medium), transform var(--motion-medium);
+}
+
+.two-tone-icon [data-accent] {
+  color: var(--accent);
+  transition: color var(--motion-medium), opacity var(--motion-medium), transform var(--motion-medium);
+}
+
+.two-tone-icon:hover [data-accent],
+.group:hover .two-tone-icon [data-accent] {
+  opacity: 1;
+  color: hsl(var(--clr_text_info));
+}
+
+.two-tone-icon-animated [data-accent] {
+  animation: pulseAccent 3s ease-in-out infinite;
+}
+
+.two-tone-icon-animated [data-float] {
+  animation: floatY 3.6s ease-in-out infinite alternate;
+}
+
+.svg-line-system {
+  max-width: 100%;
+  overflow: visible;
+}
+
+@keyframes floatY {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes slowRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseAccent {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes softDrift {
+  from {
+    transform: translate3d(-6px, 4px, 0);
+  }
+  to {
+    transform: translate3d(8px, -8px, 0);
+  }
+}
+
+@keyframes orbitSmall {
+  from {
+    transform: rotate(0deg) translateX(8px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(8px) rotate(-360deg);
+  }
+}
+
+@keyframes shimmerLine {
+  0%,
+  100% {
+    opacity: 0.24;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 640px) {
+  .motion-shape {
+    --shape-size: 1.5rem;
+  }
+
+  .motion-shape-lg {
+    --shape-size: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-shape,
+  .two-tone-icon-animated [data-accent],
+  .two-tone-icon-animated [data-float] {
+    animation: none !important;
+  }
 }

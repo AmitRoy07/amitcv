@@ -46,8 +46,7 @@ const CharacterV1 = ({
   return (
     <motion.span
       className={cn(
-        "inline-block consolas text-clr_text_primary tracking-wide",
-        global.head1,
+        "inline-block consolas text-[clamp(2.1rem,5vw,4.75rem)] font-bold leading-none text-clr_text_primary tracking-wide",
         isSpace && "w-4"
       )}
       style={{
@@ -104,7 +103,7 @@ const CharacterV3 = ({
     <>
       <motion.div
         className={cn(
-          "inline-flex items-center justify-center w-28 h-28 rounded-xl bg-clr_bg_card cursor-interact",
+          "inline-flex h-20 w-20 items-center justify-center rounded-md bg-clr_bg_card p-4 cursor-interact sm:h-24 sm:w-24",
           isSpace && "w-4"
         )}
         style={{
@@ -173,16 +172,18 @@ const Skiper31 = () => {
 
   return (
     <>
-      <section className="w-full bg-clr_bg_primary overflow-hidden" id="skills">
+      <section className="w-full overflow-hidden bg-[#25262a]" id="skills">
         <div className={cn( global.custom_container)}>
-          {/* Main scroll animation container - h-[100vh] creates scroll space */}
           <div
             ref={targetRef3}
-            className="relative box-border flex h-[100vh] flex-col items-center justify-center gap-[2vw] "
+            className="relative box-border flex min-h-[78vh] flex-col items-center justify-center gap-8 py-20"
           >
+            <p className="consolas text-center text-sm uppercase tracking-[0.28em] !text-[#fff06c]">
+              Skills
+            </p>
             {/* Text animation container with 3D perspective */}
             <div
-              className="font-geist w-full text-6xl mb-10 text-center font-bold tracking-tighter text-black"
+              className="font-geist mb-4 w-full text-center font-bold tracking-tighter"
               style={{
                 perspective: "500px", // Enables 3D rotation effect
               }}
@@ -199,7 +200,7 @@ const Skiper31 = () => {
             </div>
             {/* Icon grid container with 3D perspective */}
             <div
-              className="font-geist w-full max-w-5xl text-center text-6xl font-bold uppercase tracking-tighter text-black flex items-center justify-center gap-5 flex-wrap"
+              className="font-geist flex w-full max-w-5xl flex-wrap items-center justify-center gap-4 text-center font-bold uppercase tracking-tighter"
               style={{
                 perspective: "500px", // Enables 3D rotation effect for icons
               }}

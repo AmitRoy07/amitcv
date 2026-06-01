@@ -1,69 +1,199 @@
-@use '@/theme/sass' as *;
+@use "@/theme/sass" as *;
 
 @keyframes anim {
-    0% {
-        transform: translateX(0%);
-    }
-    100% {
-        transform: translateX(-100%);
-    }
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 .intro_sec {
-    width: 100%;
-    height: 100vh;
-    background: hsl(var(--clr_bg_color_grey));
-    overflow: hidden;
+  width: 100%;
+  height: 100vh;
+  background:
+    radial-gradient(
+      circle at 20% 0%,
+      hsl(var(--clr_bg_neutral_dark) / 0.28),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 90% 12%,
+      hsl(var(--clr_text_primary_yellow) / 0.1),
+      transparent 24rem
+    ),
+    hsl(var(--clr_bg_secondary));
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+
+  .hero_glow {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(
+        circle at 56% 30%,
+        hsl(var(--clr_text_primary_yellow) / 0.12),
+        transparent 25rem
+      ),
+      linear-gradient(180deg, transparent, hsl(var(--clr_bg_footer) / 0.78));
+  }
+
+  .custom_container {
+    height: 100%;
     position: relative;
-    .custom_container {
+    z-index: 1;
+    .inner_intro_sec {
+      @include widthHeight(100%);
+      position: relative;
+      .profile_img {
+        width: 100%;
+        max-width: 576px;
+        margin-inline: auto;
+        text-align: center;
+        padding-block-start: toRem(100px);
         height: 100%;
-        .inner_intro_sec {
-            @include widthHeight(100%);
-            .profile_img {
-                width: 100%;
-                max-width: 576px;
-                margin-inline: auto;
-                text-align: center;
-                padding-block-start: toRem(100px);
-                height: 100%;
-                @include displayFlex(row, center, center);
-                img {
-                    @include widthHeight(100%);
-                    object-fit: contain;
-                    object-position: bottom;
-                }
-            }
+        @include displayFlex(row, center, center);
+        img {
+          @include widthHeight(100%);
+          object-fit: contain;
+          object-position: bottom;
         }
+      }
+      .hero_content {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: clamp(2rem, 7vh, 5rem);
+        z-index: 3;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: toRem(24px);
+      }
+      .role_callout {
+        display: flex;
+        align-items: center;
+        gap: toRem(24px);
+        max-width: toRem(690px);
+        p {
+          max-width: toRem(610px);
+          color: hsl(var(--clr_text_primary));
+          font-size: clamp(1rem, 1.35vw, 1.28rem);
+          font-weight: 500;
+          line-height: 1.55;
+        }
+      }
+      .arrow_icon {
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: toRem(64px);
+        height: toRem(64px);
+        border-radius: 999px;
+        background: hsl(var(--clr_text_info));
+        color: hsl(var(--clr_text_primary));
+        box-shadow: 0 18px 54px hsl(var(--clr_text_info) / 0.28);
+      }
+      .download_button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(10px);
+        min-height: toRem(52px);
+        border: 1px solid hsl(var(--clr_text_neutral_light) / 0.18);
+        border-radius: 999px;
+        padding-inline: toRem(22px);
+        background: hsl(var(--clr_bg_card) / 0.38);
+        color: hsl(var(--clr_text_primary));
+        font-size: toRem(13px);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        backdrop-filter: blur(18px);
+        transition: var(--transition);
+        &:hover {
+          border-color: hsl(var(--clr_text_primary_yellow) / 0.74);
+          color: hsl(var(--clr_text_primary_yellow));
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+  .loop {
+    display: flex;
+    position: absolute;
+    top: 36%;
+    height: 25%;
+    width: 100%;
+    font-size: 200px;
+    white-space: nowrap;
+    font-family: var(--font_Ubuntu);
+    color: hsl(var(--clr_text_primary));
+    z-index: 2;
+    opacity: 0.92;
+    h1 {
+      font-weight: 400;
+      animation-name: anim;
+      animation-duration: 15s;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      margin-inline-start: toRem(30px);
+      font-family: var(--font_Ubuntu);
+      color: hsl(var(--clr_text_primary));
+
+      &:nth-of-type(1) {
+        margin-inline-start: toRem(0px);
+      }
+      b i {
+        font-family: var(--font_Ubuntu);
+        -webkit-text-stroke: 1.2px hsl(var(--clr_text_primary));
+        color: transparent;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .intro_sec {
+    min-height: 100svh;
+    height: auto;
+    .custom_container {
+      min-height: 100svh;
+      .inner_intro_sec {
+        .profile_img {
+          max-width: 430px;
+          padding-block-start: toRem(96px);
+          padding-block-end: toRem(220px);
+        }
+        .hero_content {
+          bottom: toRem(28px);
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .role_callout {
+          gap: toRem(16px);
+          .arrow_icon {
+            width: toRem(52px);
+            height: toRem(52px);
+          }
+          p {
+            font-size: toRem(15px);
+            line-height: 1.55;
+          }
+        }
+        .download_button {
+          min-height: toRem(48px);
+          padding-inline: toRem(18px);
+        }
+      }
     }
     .loop {
-        display: flex;
-        position: absolute;
-        top: 50%;
-        height: 25%;
-        width: 100%;
-        font-size: 200px;
-        white-space: nowrap;
-        font-family: var(--font_Ubuntu);
-        color: hsl(var(--clr_text_primary));
-        h1 {
-            font-weight: 400;
-            animation-name: anim;
-            animation-duration: 15s;
-            animation-timing-function: linear;
-            animation-iteration-count: infinite;
-            margin-inline-start: toRem(30px);
-            font-family: var(--font_Ubuntu);
-            color: hsl(var(--clr_text_primary));
-
-            &:nth-of-type(1) {
-                margin-inline-start: toRem(0px);
-            }
-            b i {
-                font-family: var(--font_Ubuntu);
-                -webkit-text-stroke: 1.2px hsl(var(--clr_text_primary));
-                color: transparent;
-                font-weight: 500;
-            }
-        }
+      top: 45%;
     }
+  }
 }

@@ -27,8 +27,11 @@ const PREMIUM_NAV = [
 
 const CLASSIC_NAV = [
   { label: "Home", href: "#classic-home" },
+  { label: "Work", href: "#work" },
   { label: "FAQ", href: "#classic-faq" },
   { label: "Skills", href: "#skills" },
+  { label: "Recognition", href: "#recognition" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Header() {

@@ -2,12 +2,17 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { EXPERIENCE_STATS } from "@/utilities/portfolio.constant";
+import ScrollSvgPath from "@/components/ui/ScrollSvgPath";
+import SectionDivider from "@/components/ui/SectionDivider";
+import TwoToneIcon from "@/components/ui/TwoToneIcon";
 
 export default function ExperienceStudio() {
   const reduceMotion = useReducedMotion();
 
   return (
     <section id="experience" className="studio-section bg-clr_bg_footer/55">
+      <SectionDivider index="05" label="Experience" variant="coordinate-grid" className="-mt-20 mb-20" />
+      <ScrollSvgPath variant="zigzag" className="absolute left-4 top-32 hidden h-[60%] w-28 lg:block" opacity={0.26} />
       <div className="studio-container grid gap-12 lg:grid-cols-[0.8fr_1fr]">
         <div className="lg:sticky lg:top-28 lg:h-fit">
           <p className="studio-label">Experience</p>
@@ -30,7 +35,10 @@ export default function ExperienceStudio() {
                 <p className="text-[clamp(2.8rem,7vw,6rem)] font-black leading-none text-clr_text_primary_yellow">
                   {stat.value}
                 </p>
-                <p className="studio-muted mt-3 font-mono text-xs uppercase tracking-[0.18em]">{stat.label}</p>
+                <p className="studio-muted mt-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em]">
+                  <TwoToneIcon name={stat.label.includes("Years") ? "performance" : stat.label.includes("Builds") ? "architecture" : "code"} size={18} animated />
+                  {stat.label}
+                </p>
               </motion.div>
             ))}
           </div>

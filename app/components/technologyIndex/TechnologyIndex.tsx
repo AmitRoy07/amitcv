@@ -2,6 +2,10 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { SKILL_GROUPS } from "@/utilities/portfolio.constant";
+import MotionShape from "@/components/ui/MotionShape";
+import ScrollSvgPath from "@/components/ui/ScrollSvgPath";
+import SectionDivider from "@/components/ui/SectionDivider";
+import TwoToneIcon, { getIconName } from "@/components/ui/TwoToneIcon";
 
 const marqueeSkills = SKILL_GROUPS.flatMap((group) => group.skills);
 
@@ -10,6 +14,9 @@ export default function TechnologyIndex() {
 
   return (
     <section id="technologies" className="studio-section border-y studio-line bg-clr_bg_footer/45">
+      <SectionDivider index="07" label="Technologies" variant="wave-path" className="-mt-20 mb-20" />
+      <ScrollSvgPath variant="orbit" className="absolute right-[6vw] top-24 hidden h-[24rem] w-[24rem] md:block" opacity={0.2} />
+      <MotionShape variant="grid-dot" animation="drift" className="right-[10vw] top-[25%]" size="lg" />
       <div className="studio-container">
         <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -41,7 +48,8 @@ export default function TechnologyIndex() {
               <p className="font-mono text-sm uppercase tracking-[0.24em] text-clr_text_primary_yellow">{group.title}</p>
               <div className="flex flex-wrap gap-x-5 gap-y-2">
                 {group.skills.map((skill) => (
-                  <span key={skill} className="text-[clamp(1.4rem,3vw,2.5rem)] font-bold uppercase text-clr_text_primary">
+                  <span key={skill} className="group inline-flex items-center gap-3 text-[clamp(1.4rem,3vw,2.5rem)] font-bold uppercase text-clr_text_primary">
+                    <TwoToneIcon name={getIconName(skill)} size={26} animated className="shrink-0" />
                     {skill}
                   </span>
                 ))}

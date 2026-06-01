@@ -1,9 +1,12 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { PREMIUM_PROJECTS, type PremiumProject } from "@/utilities/portfolio.constant";
+import MotionShape from "@/components/ui/MotionShape";
+import ScrollSvgPath from "@/components/ui/ScrollSvgPath";
+import SectionDivider from "@/components/ui/SectionDivider";
+import TwoToneIcon, { getIconName } from "@/components/ui/TwoToneIcon";
 
 function ProjectPreview({ project }: { project: PremiumProject }) {
   return (
@@ -17,6 +20,8 @@ function ProjectPreview({ project }: { project: PremiumProject }) {
       }}
     >
       <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,hsl(var(--clr_bg_secondary)/0.82))]" />
+      <MotionShape variant="ring" animation="rotate" className="right-8 top-8" />
+      <MotionShape variant="grid-dot" animation="pulse" className="bottom-16 right-16" size="lg" />
       <div className="absolute bottom-5 left-5 font-mono text-xs uppercase tracking-[0.22em] text-clr_text_neutral_light/70">
         Preview / {project.number}
       </div>
@@ -30,6 +35,7 @@ export default function ProjectIndex() {
 
   return (
     <section id="work" className="studio-section">
+      <SectionDivider index="02" label="Selected Work" variant="ticker-line" className="-mt-20 mb-20" />
       <div className="studio-container">
         <div className="mb-16 grid gap-6 lg:grid-cols-[0.3fr_1fr]">
           <p className="studio-label">Selected Work</p>
@@ -39,8 +45,9 @@ export default function ProjectIndex() {
         </div>
 
         <div className="relative">
+          <ScrollSvgPath variant="vertical" className="absolute left-0 top-0 hidden h-full w-16 md:block" opacity={0.28} />
           <ProjectPreview project={active} />
-          <div className="relative z-10 lg:max-w-[72%]">
+          <div className="relative z-10 pl-0 md:pl-16 lg:max-w-[72%]">
             {PREMIUM_PROJECTS.map((project, index) => (
               <motion.article
                 key={project.id}
@@ -63,9 +70,10 @@ export default function ProjectIndex() {
                     <p className="mt-4 max-w-3xl text-sm leading-7 text-clr_text_neutral">
                       <span className="text-clr_text_primary">Role:</span> {project.role}
                     </p>
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <div className="mt-5 flex flex-wrap gap-3">
                       {project.techStack.map((tech) => (
-                        <span key={tech} className="font-mono text-xs uppercase tracking-[0.15em] text-clr_text_neutral_light/75">
+                        <span key={tech} className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-clr_text_neutral_light/75">
+                          <TwoToneIcon name={getIconName(tech)} size={18} animated />
                           {tech}
                         </span>
                       ))}
@@ -73,7 +81,7 @@ export default function ProjectIndex() {
                   </div>
                   <button type="button" className="studio-button self-start">
                     View Project
-                    <ArrowUpRight size={16} />
+                    <TwoToneIcon name="arrow" size={18} animated />
                   </button>
                 </div>
               </motion.article>

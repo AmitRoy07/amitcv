@@ -6,6 +6,9 @@ import { ArrowDownRight } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { PREMIUM_PROFILE, PROFILE } from "@/utilities/portfolio.constant";
+import MotionShape from "@/components/ui/MotionShape";
+import ScrollSvgPath from "@/components/ui/ScrollSvgPath";
+import TwoToneIcon from "@/components/ui/TwoToneIcon";
 
 export default function AgencyHero() {
   const ref = useRef<HTMLElement | null>(null);
@@ -35,6 +38,11 @@ export default function AgencyHero() {
         }}
       />
       <div className="studio-noise" />
+      <ScrollSvgPath variant="orbit" className="absolute right-[2vw] top-[7svh] hidden h-[32rem] w-[32rem] md:block" opacity={0.28} />
+      <ScrollSvgPath variant="curved" className="absolute bottom-[18svh] left-[4vw] hidden h-40 w-[42rem] lg:block" opacity={0.22} />
+      <MotionShape variant="bracket" animation="drift" className="right-[37vw] top-[18svh]" size="lg" />
+      <MotionShape variant="plus" animation="rotate" className="right-[8vw] top-[7svh]" />
+      <MotionShape variant="cursor-mark" animation="float" className="left-[7vw] bottom-[22svh]" size="sm" />
       <motion.div
         className="absolute right-[4vw] top-[12svh] z-0 h-[72svh] w-[min(34vw,30rem)] min-w-[14rem] overflow-hidden rounded-[1.1rem] border border-clr_text_neutral_light/10"
         style={{ y: portraitY }}
@@ -82,13 +90,14 @@ export default function AgencyHero() {
           </p>
           <div className="grid gap-3 text-sm uppercase tracking-[0.14em] text-clr_text_neutral_light sm:grid-cols-2 lg:grid-cols-4">
             {[
-              "Based in Kolkata, India",
-              "5.5+ years experience",
-              "React / Next.js / Motion / UI Design",
-              "Available for selected projects",
+              { label: "Based in Kolkata, India", icon: "responsive" as const },
+              { label: "5.5+ years experience", icon: "performance" as const },
+              { label: "React / Next.js / Motion / UI Design", icon: "react" as const },
+              { label: "Available for selected projects", icon: "arrow" as const },
             ].map((item) => (
-              <div key={item} className="border-t border-clr_text_neutral_light/12 pt-3">
-                {item}
+              <div key={item.label} className="flex gap-3 border-t border-clr_text_neutral_light/12 pt-3">
+                <TwoToneIcon name={item.icon} size={22} animated />
+                <span>{item.label}</span>
               </div>
             ))}
           </div>

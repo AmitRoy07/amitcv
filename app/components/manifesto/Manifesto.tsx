@@ -1,6 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import MotionShape from "@/components/ui/MotionShape";
+import ScrollSvgPath from "@/components/ui/ScrollSvgPath";
 
 const lines = [
   "Design is not decoration.",
@@ -13,6 +15,8 @@ export default function Manifesto() {
 
   return (
     <section id="manifesto" className="studio-section border-y studio-line">
+      <ScrollSvgPath variant="curved" className="absolute left-1/2 top-1/2 hidden h-48 w-[60rem] -translate-x-1/2 -translate-y-1/2 md:block" opacity={0.26} />
+      <MotionShape variant="diamond" animation="pulse" className="right-[12vw] top-[18%]" size="sm" />
       <div className="studio-container grid gap-10 lg:grid-cols-[0.24fr_1fr]">
         <p className="studio-label">Manifesto</p>
         <div>
