@@ -8,23 +8,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const CINEMATIC_NAV = [
-  { label: "Home", href: "#home" },
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Capabilities", href: "#capabilities" },
-  { label: "Tech", href: "#technologies" },
-  { label: "Contact", href: "#contact" },
-];
-
-const PREMIUM_NAV = [
-  { label: "Home", href: "#premium-home" },
-  { label: "Work", href: "#premium-work" },
-  { label: "About", href: "#premium-about" },
-  { label: "Skills", href: "#premium-skills" },
-  { label: "Contact", href: "#premium-contact" },
-];
-
 const CLASSIC_NAV = [
   { label: "Home", href: "#classic-home" },
   { label: "Work", href: "#work" },
@@ -38,18 +21,8 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
   const pathname = usePathname();
-  const isPremiumRoute = pathname?.startsWith("/premium");
-  const isClassicRoute = pathname?.startsWith("/classic");
-  const navItems = isPremiumRoute
-    ? PREMIUM_NAV
-    : isClassicRoute
-      ? CLASSIC_NAV
-      : CINEMATIC_NAV;
-  const homeHref = isPremiumRoute
-    ? "#premium-home"
-    : isClassicRoute
-      ? "#classic-home"
-      : "#home";
+  const navItems = CLASSIC_NAV;
+  const homeHref = "#classic-home";
 
   // Hydration marker
   useEffect(() => {
